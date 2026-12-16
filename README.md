@@ -1,5 +1,16 @@
 # Check My Office News
 
+## ระบบหลักบน GitHub Actions
+
+เปิด [My Office](https://github.com/arsarawut/Alert-My-Office-buriram4/actions/workflows/news.yml) เพื่อดูผลหรือกด Run workflow บน main
+ระบบตรวจทุกวัน 07:00 ถึง 17:00 น. ตามเวลาไทยทุกต้นชั่วโมง เวลาจริงอาจล่าช้า
+การรันเองจะเลือก dry_run ไว้ก่อน เอาเครื่องหมายออกเพื่อส่ง Telegram และบันทึกผล
+
+ตั้ง MYOFFICE_USERNAME, MYOFFICE_PASSWORD, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID และ STATE_KEY ใน Actions secrets
+branch news-state เก็บ HMAC ของรหัสข่าวเท่านั้น ห้ามลบหรือเปลี่ยน STATE_KEY โดยไม่สร้างฐานใหม่
+หากงานอัตโนมัติถูกปิดเพราะ repo ไม่มีความเคลื่อนไหว 60 วัน ให้กด Enable workflow
+วิธีรันในเครื่องและ Render ด้านล่างเป็นทางเลือกเดิม หลีกเลี่ยงการตั้งเวลาซ้อนกัน
+
 สคริปต์นี้ login เข้า My Office แล้วเช็คข่าวในหน้า:
 
 `http://209.15.117.206/myoffice/2569/index.php?name=tkk4&category=132`

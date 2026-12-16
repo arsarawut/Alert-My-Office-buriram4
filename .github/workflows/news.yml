@@ -1,0 +1,36 @@
+name: My Office
+on:
+  schedule:
+    - cron: '0 0-10 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Check without sending or saving
+        type: boolean
+        default: true
+permissions:
+  contents: write
+concurrency:
+  group: myoffice-news
+  cancel-in-progress: false
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: news-state
+          path: history
+      - run: python3 actions_check.py
+        env:
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+          STATE_KEY: ${{ secrets.STATE_KEY }}
+          MYOFFICE_USERNAME: ${{ secrets.MYOFFICE_USERNAME }}
+          MYOFFICE_PASSWORD: ${{ secrets.MYOFFICE_PASSWORD }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
